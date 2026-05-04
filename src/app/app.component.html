@@ -1,0 +1,13 @@
+<nav class="navbar">
+  <div class="nav-brand" routerLink="/">
+    Taskflow
+  </div>
+  <ul class="nav-links">
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
+    <li><a routerLink="/tarefas" routerLinkActive="active">Minhas Tarefas</a></li>
+  </ul>
+</nav>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>

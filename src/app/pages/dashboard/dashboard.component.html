@@ -1,0 +1,41 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Dashboard</h1>
+    <div class="header-actions">
+      <button class="btn btn-primary" routerLink="/tarefa/nova">+ Nova Tarefa</button>
+      <button class="btn btn-secondary" routerLink="/tarefas">Ver Todas</button>
+    </div>
+  </header>
+
+  
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Total de Tarefas</h3>
+      <p class="stat-value">{{ totalTarefas }}</p>
+    </div>
+    <div class="stat-card warning">
+      <h3>Tarefas Pendentes</h3>
+      <p class="stat-value">{{ tarefasPendentes }}</p>
+    </div>
+    <div class="stat-card success">
+      <h3>Tarefas Concluídas</h3>
+      <p class="stat-value">{{ tarefasConcluidas }}</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Tarefas por Prioridade</h2>
+  <div class="stats-grid">
+    <div class="stat-card priority-alta">
+      <h3>Alta</h3>
+      <p class="stat-value">{{ prioridadeAlta }}</p>
+    </div>
+    <div class="stat-card priority-media">
+      <h3>Média</h3>
+      <p class="stat-value">{{ prioridadeMedia }}</p>
+    </div>
+    <div class="stat-card priority-baixa">
+      <h3>Baixa</h3>
+      <p class="stat-value">{{ prioridadeBaixa }}</p>
+    </div>
+  </div>
+</div>

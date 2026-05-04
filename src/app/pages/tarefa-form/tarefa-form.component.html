@@ -1,0 +1,58 @@
+<div class="form-container">
+  <header class="form-header">
+    <h1>{{ modoEdicao ? 'Editar Tarefa' : 'Nova Tarefa' }}</h1>
+  </header>
+
+  <form [formGroup]="tarefaForm" (ngSubmit)="salvar()" class="task-form">
+    <div class="form-group">
+      <label for="titulo">Título *</label>
+      <input type="text" id="titulo" class="form-control" formControlName="titulo" placeholder="Ex: Estudar Angular">
+      <div class="error-msg" *ngIf="tarefaForm.get('titulo')?.invalid && tarefaForm.get('titulo')?.touched">
+        <span *ngIf="tarefaForm.get('titulo')?.errors?.['required']">O título é obrigatório.</span>
+        <span *ngIf="tarefaForm.get('titulo')?.errors?.['minlength']">O título deve ter no mínimo 3 caracteres.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" class="form-control" formControlName="descricao" rows="4" placeholder="Detalhes da tarefa..."></textarea>
+    </div>
+
+
+    <div class="form-row">
+      <div class="form-group half-width">
+        <label for="categoria">Categoria *</label>
+        <select id="categoria" class="form-control" formControlName="categoria">
+          <option value="">Selecione uma categoria</option>
+          <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+        </select>
+        <div class="error-msg" *ngIf="tarefaForm.get('categoria')?.invalid && tarefaForm.get('categoria')?.touched">
+          A categoria é obrigatória.
+        </div>
+      </div>
+
+      <div class="form-group half-width">
+        <label for="prioridade">Prioridade *</label>
+        <select id="prioridade" class="form-control" formControlName="prioridade">
+          <option value="">Selecione a prioridade</option>
+          <option *ngFor="let prio of prioridades" [value]="prio">{{ prio }}</option>
+        </select>
+        <div class="error-msg" *ngIf="tarefaForm.get('prioridade')?.invalid && tarefaForm.get('prioridade')?.touched">
+          A prioridade é obrigatória.
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group checkbox-group" *ngIf="modoEdicao">
+      <label>
+        <input type="checkbox" formControlName="concluida">
+        Marcar como concluída
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="tarefaForm.invalid">Salvar</button>
+    </div>
+  </form>
+</div>
